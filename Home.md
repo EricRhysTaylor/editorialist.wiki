@@ -1,10 +1,8 @@
-# Editorialist
-
 **A local-first editorial review workspace for Obsidian.**
 
 Editorialist imports structured revision notes — from human editors, beta readers, or AI — into the manuscript you are already editing, matches suggestions conservatively against note content, and keeps every manuscript change explicit and author-controlled.
 
-Editorialist is designed to integrate tightly with the [Radial Timeline](Radial-Timeline-Integration.md) companion plugin — scene ID insertion, the upcoming community editorial feedback features, and more — while remaining fully functional on its own. It is a desktop-only plugin.
+Editorialist can use [Radial Timeline](Radial-Timeline-Integration.md) when it is installed, but it also works on its own. It is a desktop-only plugin.
 
 <p align="center"><img src="images/panel-side-home.png" alt="The Editorialist review panel: how to use Editorialist, recent reviews, and contributors" width="340"></p>
 
@@ -29,8 +27,7 @@ Editorialist is a local-only system — it runs entirely inside your vault, with
 | [Editorialisms Panel](Editorialisms-Panel.md) | Structural guidance documents and the checklist workflow |
 | [Importing Reviews](Importing-Reviews.md) | The block format and Editorialism file format — what your AI produces and the launcher imports |
 | [Settings Reference](Settings-Reference.md) | All three settings tabs: Core, Contributors, Configuration |
-| [Radial Timeline Integration](Radial-Timeline-Integration.md) | What the companion plugin adds, how the coupling works, where it's heading |
-| [Roadmap](Roadmap.md) | What's planned, in rough order |
+| [Radial Timeline Integration](Radial-Timeline-Integration.md) | What the companion plugin adds when it is installed |
 
 ## License
 

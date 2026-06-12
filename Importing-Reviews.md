@@ -1,5 +1,3 @@
-# Importing Reviews & the Block Format
-
 This page documents the two formats Editorialist accepts and how a batch gets into your vault.
 
 The format is written for an AI to produce. For an AI review, paste the formatting instructions into the conversation along with your prose. When the feedback comes from a human — margin notes on a printed page, a marked-up document, an email — hand their notes to an AI together with these same instructions, and it shapes them into a batch with your human reviewer credited as the contributor. A human never works from this format directly.
@@ -103,7 +101,7 @@ Every operation entry targets one scene via `SceneId:`. Items in the same block 
 
 ### Matching against the manuscript
 
-`Original:` and `Target:` text is matched **conservatively** against the live note: exact text match only. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you always know what you're acting on. (A normalized fuzzy-match fallback is planned; see the [Roadmap](Roadmap.md).)
+`Original:` and `Target:` text is matched **conservatively** against the live note: exact text match only. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you know what you're acting on.
 
 ---
 
