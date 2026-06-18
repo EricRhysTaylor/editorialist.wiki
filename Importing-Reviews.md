@@ -88,7 +88,7 @@ The CONDENSE target uses a two-anchor format:
 Target: "<verbatim opening fragment>" → "<verbatim closing fragment>"
 ```
 
-Both fragments must be copied **byte-for-byte** from the manuscript (≤12 words each is plenty — they're anchors, not the whole passage). Editorialist locates the passage between them by exact text match; a paraphrased description routes the suggestion to "Passage not located" and you can't act on it.
+Both fragments should be copied from the manuscript (≤12 words each is plenty — they're anchors, not the whole passage). Editorialist tries exact matching first, then a quote/dash/whitespace-tolerant match. A paraphrased description still routes the suggestion to "Passage not located" and you can't act on it.
 
 ### EXPAND: direct vs. advisory
 
@@ -104,7 +104,7 @@ Every operation entry targets one scene via `SceneId:`. Items in the same block 
 
 ### Matching against the manuscript
 
-`Original:` and `Target:` text is matched **conservatively** against the live note: exact text match only. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you know what you're acting on.
+`Original:` and `Target:` text is matched **conservatively** against the live note: exact text first, then a quote/dash/whitespace-tolerant fallback. Editorialist also checks whether the suggested replacement already appears to be applied. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you know what you're acting on.
 
 ---
 
@@ -134,7 +134,7 @@ created: 2026-06-10
 - [ ] Arc-level work [scope:: arc:Shail IT subplot]
 ```
 
-Save it under `Editorialist/<Book>/<Title>.md` and the [Editorialisms Panel](Editorialisms-Panel.md) picks it up.
+Paste the reply into the review launcher: when it contains an editorialism file, the launcher shows a **Save editorialism file** action that writes it to `Editorialist/<Book>/<Title>.md` (creating the folder), then opens the [Editorialisms Panel](Editorialisms-Panel.md). Re-saving the same `title:` overwrites the prior version in place. You can still create the file by hand if you prefer — the panel picks up any `type: editorialism` file under `Editorialist/`.
 
 **Required:**
 - Frontmatter `type: editorialism` — files without this are ignored.
