@@ -91,9 +91,38 @@ Shows which tracking mode is active and why:
 
 When path-based tracking is active, **Inject stable note IDs** adds an `editorial_id` frontmatter field to tracked notes that do not already have one.
 
+#### What Editorialist writes to frontmatter
+
+Three things, and only these keys:
+
+| Key | When |
+|---|---|
+| `Editorialist.revision`, `Editorialist.revision_updated` | A review sweep completes |
+| `editorial_id` | You run **Inject stable note IDs** |
+| The pending-edits field | You work an item in the [Pending Edits](Pending-Edits) queue |
+
+Frontmatter is written through Obsidian's own properties API, which rewrites the
+whole YAML block rather than editing single lines. So a write can also drop YAML
+comments, change quote style, or reorder keys. This is how frontmatter is edited in
+Obsidian generally — the built-in Properties editor and other plugins that write
+frontmatter behave the same way — but it is worth knowing if you keep comments or a
+hand-ordered layout in your scene YAML.
+
+Note *body* text is never reformatted. Importing a review block appends it and
+leaves the rest of the file, including trailing blank lines, exactly as it was;
+cleaning one removes the block and repairs only the join.
+
 ### Cut location
 
-When you accept a **Cut** suggestion (or use **Backup to cut file** from the suggestion toolbar), the removed text is archived to a per-scene cut file — one cut file per scene, named after the scene and tagged with its own `Class: Cut` frontmatter. Each archived block stores source, scene, and backup timestamp, plus operation, suggestion ID, contributor, and reason when they are available. Cut files are separate from review status and acceptance decisions.
+A cut file is a general-purpose archive, reachable wherever you are working:
+
+- **Editor right-click** — select any passage and choose **Ed — backup selection to cut file**. The `Backup selection to cut file` command does the same from the palette.
+- **Suggestion toolbar** — **Backup to cut file** archives the suggestion's target passage; Shift + click opens the cut file instead.
+- **Side panel header** — the scissors button opens the active scene's cut file in the split below the panel.
+
+Back a passage up before you accept a **Cut** if you want a copy kept. Accepting removes the passage from the manuscript immediately, and the only way back is the single-step, same-note [Undo](Review-Panel#undo).
+
+The archive is a per-scene cut file — one per scene, named after the scene and tagged with its own `Class: Cut` frontmatter. Each archived block stores source, scene, and backup timestamp, plus operation, suggestion ID, contributor, and reason when they are available. Cut files are separate from review status and acceptance decisions: backing a passage up never changes a suggestion's status.
 
 <p align="center"><img src="images/panel-side-cut-closeup-rounded.png" alt="Closeup of a scene cut file with Class: Cut frontmatter and Editorialist backup metadata" width="520"></p>
 
@@ -109,6 +138,12 @@ Bulk operations. Cleanup actions ask for confirmation before removing review blo
 - **Clean completed scenes/notes** — remove imported review blocks only from completed scenes or notes.
 - **Reset one batch** — remove saved decisions and stats for one batch. Only that batch's decisions go: when a note holds review blocks from several imports, the other batches keep theirs. Review blocks still present in notes are discovered again.
 - **Reset all history** — clear saved batch history and decision stats. Review blocks still present in notes are discovered again.
+
+Cleanup removes review blocks that carry a recognizable closing fence, and only those. A block whose fence has gone missing — edited away by hand, mangled by a sync conflict, or indented into a list — has no knowable end, so Editorialist leaves it where it is rather than guessing how far it runs. It is counted and named in the notice instead:
+
+> 1 unfenced review block was left in place — it has no closing fence, so remove it by hand.
+
+That count reaches every cleanup route, including **Clean all scenes**, so a sweep never reports success over a note it has only partly cleared. Delete the block by hand and the note is clear.
 
 ---
 
