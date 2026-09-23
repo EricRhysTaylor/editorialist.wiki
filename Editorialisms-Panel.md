@@ -1,6 +1,6 @@
 Editorialisms is the manuscript-wide commentary mode. Where [Review](Review-Panel) handles scene-level batches with line edits and [Pending Edits](Pending-Edits) handles author / Inquiry follow-ups, Editorialisms manages **Editorialism documents** — separate structural guidance files that span scenes, subplots, or the whole manuscript. It is for general feedback, not line edits.
 
-<!-- Screenshot still needed: Editorialisms panel with a document open (images/panel-editorialisms.png) -->
+<p align="center"><img src="images/panel-editorialisms.png" alt="Editorialisms library with active and inactive filters, reviewer attribution, received dates, and per-file progress" width="460"></p>
 
 ## What an Editorialism is
 
@@ -18,21 +18,28 @@ Editorialism files live under `Editorialist/<Book>/<Title>.md` and are recognize
 type: editorialism
 title: Middle-act compression
 book: <must match the active book label exactly>
+reviewer: Marla Quist
+reviewer_type: developmental-editor
+source: "[[Marla — editorial letter, June 2026]]"
 status: in-progress
 created: 2026-06-10
 ---
 ```
 
+`reviewer:` and `reviewer_type:` say whose agenda this is, and the panel shows them beside the title. Saving a file through the launcher also adds that reviewer to the [contributor directory](Settings-Reference#contributors-tab), identity only — directives have no accept or reject, so no stats are recorded for them. `source:` is an optional link to a note that already exists in your vault holding the letter or document the agenda was distilled from; the panel renders it as a clickable chip. Editorialist does not save the letter for you. All three fields are optional, and an agenda without them is shown unattributed rather than given a guessed author.
+
+When a second reviewer delivers an agenda with the same `title:` as one already saved, the launcher keeps them apart: the new file is saved as `<Title> (<Reviewer>).md` instead of overwriting the first. Re-saving from the same reviewer, or with neither file naming a reviewer, updates in place as before.
+
 Files without `type: editorialism` are ignored. The full file format — section headings, task items, `[scope:: …]` and `[tags:: …]` metadata — is documented in [Importing Reviews § Format B](Importing-Reviews#format-b--the-editorialism-file). Reviewers (human or AI) can produce these files directly; the launcher's template includes the format.
 
-**Getting a file into the panel.** The fastest path is the [review launcher](Importing-Reviews): paste an AI reply that contains an editorialism file (a ```` ```editorialism ```` fenced block, or just the `type: editorialism` frontmatter) and click **Save editorialism file**. Editorialist writes it to `Editorialist/<Book>/<Title>.md`, creating the folder, and opens this panel. Re-saving the same `title:` overwrites in place. Creating the file by hand works too.
+**Getting a file into the panel.** The fastest path is the [review launcher](Importing-Reviews): paste an AI reply that contains an editorialism file (a ```` ```editorialism ```` fenced block, or just the `type: editorialism` frontmatter) and click **Save editorialism file**. Editorialist writes it to `Editorialist/<Book>/<Title>.md`, creating the folder, and opens this panel. Re-saving the same title and reviewer updates in place; different reviewers are kept apart. Creating the file by hand works too.
 
 > Only files whose `book:` matches the active book label appear while that book is active. If a saved file doesn't show up, check that its `book:` value matches exactly.
 
 ## The panel
 
 - **Header** — the active book label (or "No active book selected").
-- **Document list** — every Editorialism for the active book, each showing its completion (done items / total items).
+- **Document list** — files for the active book, filtered by activity, delivery, and reviewer; each shows remaining work, attribution, dates, and completion.
 - **Detail view** — select a document to see its items grouped by section.
 
 ### Working items
@@ -49,7 +56,6 @@ Because Editorialisms are plain markdown task lists, they stay fully readable an
 
 When you are working in a scene, Editorialist marks related Editorialism items with a green left accent. This helps you spot broad guidance that matters to the scene in front of you, without rereading the whole agenda.
 
-<p align="center"><img src="images/panel-side-editorialism-active-rounded.png" alt="Editorialism item with a green current-scene accent for the Cesena thread" width="655"></p>
 
 Highlighting applies only to scene notes of the active book. Cut archives are always excluded, and in a Radial Timeline vault a note must carry `Class: Scene` — so a numbered Beat or outline note such as `29.01` does not light up as scene 29. Vaults without `Class` frontmatter are unaffected: there, any note in the book folder counts.
 
@@ -101,3 +107,29 @@ Directives do not only wait here. When you run a review sweep on a scene these d
 | Broad note that keeps sending you hunting for the passages | Add anchors to the directive |
 | Author note or Radial Timeline Inquiry follow-up | [Pending Edits](Pending-Edits) |
 | A reviewer sends both line edits and structural notes | Both formats in one reply — each goes to its own surface |
+
+## Activate or deactivate files
+
+The Editorialisms panel lists files for the current book. Use **Active**, **Inactive**, or **All** to filter the list; each filter shows its file count. Each file shows its total and remaining item counts, with an **Activate** or **Deactivate** button. The same control is available when a file is open.
+
+Deactivation writes `status: inactive` in that Editorialism file's frontmatter. It preserves the file, its checklist progress, attribution, and anchors. Its items no longer appear in the revision plan's **Available work** or as scene-review suggestions. Existing files remain active unless their status is explicitly `inactive`. Activation writes `status: active`.
+
+Tasks already added to a revision plan stay there with **Source inactive** displayed. They continue to count toward estimates and the deadline until you explicitly finish or remove them. Reactivating a file makes its unfinished, unplanned items available again.
+
+The revision plan's **Editorialisms** filter refers to the individual checklist items within these files.
+
+## Editorial deliveries, dates, and deadlines
+
+Choose **Editorial deliveries** in the Editorialisms view, or from any panel's three-dot menu. Create a delivery for one editor's handoff, such as “Developmental edit — Round 1”. Enter the reviewer, role, received date, return deadline, and an optional existing source note path. Link its imported batches and Editorialism files using the checkboxes. Linking does not duplicate feedback or change original reviewer attribution.
+
+A source can belong to one delivery. To move it, unlink it from its current delivery first. Deliveries show checklist progress per file and suggestion decisions per batch; batch memos do not have completion decisions. Missing linked sources remain visible as unavailable.
+
+Editorialism cards show the delivery and its dates. Old files without a known receipt date say **Received date unknown**; a recorded `created` date is shown separately when present. Cards sort by receipt date, then recorded creation date when receipt is unknown, with undated files last. Last-modified timestamps are available on hover over the date block and never treated as receipt dates. Filter the list by delivery or reviewer; unattributed files are labeled explicitly.
+
+Revision-plan Available work can also be filtered by delivery. Linked items show the delivery's return deadline. A planned task scheduled after that deadline displays a warning. Delivery deadlines do not change the book-level deadline, your daily capacity, or scheduled work dates.
+
+Deliveries are saved in plugin data alongside revision plans. Existing feedback remains unassigned until you link it. Imports still use the separate batch and Editorialism actions; creating a delivery does not automatically convert an editor's original document.
+
+## Plan the work
+
+See [Revision Plan](Revision-Plan#automatically-plan-a-delivery) for presets, effort ranges, working capacity, locks, and draft schedules. One delivery can contain both batches and Editorialism files.
