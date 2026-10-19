@@ -73,11 +73,20 @@ A card grid, one per contributor:
 
 <p align="center"><img src="images/settings-configuration.png" alt="Configuration settings tab: how cut files work, and the cut location override" width="620"></p>
 
-### Manuscript folder
+### Manuscript target
 
-- **Book folder override** — points Editorialist at the folder that holds the manuscript. Review tracking and imports are confined to that folder.
-- **Save** / **Clear** buttons apply or remove the override.
-- If Radial Timeline supplies an active book source folder, that scope drives Editorialist and the override stays inactive until Radial Timeline is not driving the active book.
+Use **Change target…** here, or click the manuscript line beneath a panel header.
+
+- **Follow Radial Timeline** — use its active book while the plugin is enabled. An unavailable book or folder asks you to choose a target; it does not select another book.
+- **A folder** — choose an existing vault folder. Include or skip subfolders and exclude supporting folders by their vault-relative paths. Plain Markdown notes need no `Class: Scene` property.
+- **Current note** — pins the note open when you choose this option. Opening another note does not move the target.
+- **Entire vault** — explicitly includes Markdown notes across the vault, subject to exclusions.
+
+Cut archives are excluded from review targets. The selector previews the number of eligible notes. Import previews name the target and list destinations; a change to the target or eligible note set requires a new preview before importing.
+
+New installations ask you to choose a target. Existing installations retain their previous selection until you choose one; the unbounded legacy mode is labeled **Entire vault (legacy)**. Choosing a folder works even while Radial Timeline is enabled.
+
+Revision plans and deliveries still require a folder target (or an RT book with a folder). The active-book pending-edits sweep still requires Radial Timeline. Manuscripts remain associated by folder; saved target presets are separate work.
 
 ### Tracking
 
@@ -152,3 +161,11 @@ That count reaches every cleanup route, including **Clean all scenes**, so a swe
 - Importing a batch appends review blocks to scene notes; accepting suggestions is what changes manuscript prose.
 - Cleaning review blocks removes imported blocks from notes but keeps accepted edits and saved history.
 - Resetting saved history clears Editorialist's saved decisions and batch tracking, not review blocks still written into notes.
+
+### Reconnect a moved or renamed manuscript
+
+Open the manuscript target selector and choose **Reconnect…**. Select its saved association, choose the replacement folder, and review the manuscript name, revision plans, deliveries, tracked notes, and affected Editorialisms before applying. The original folder must be unavailable when reconnecting to a different folder. To change only a standalone manuscript name, keep the existing folder selected.
+
+Folder renames observed inside Obsidian update saved references automatically, including moves of a parent folder. If the destination already has manuscript records or review history, both sets are retained and reconnection is blocked until a different destination is chosen. Editorialisms sharing the old name with another manuscript require explicit selection. Their file locations and agenda bodies stay intact; only the selected book fields change. RT book titles remain managed in Radial Timeline.
+
+No manuscript metadata note or manuscript ID is required. The name-to-folder association is stored in Editorialist’s plugin data. Saved records for unavailable manuscript folders remain recoverable while other manuscripts are in use.
