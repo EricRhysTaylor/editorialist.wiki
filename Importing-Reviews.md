@@ -2,7 +2,7 @@ This page documents what can come back from a reviewer or AI, where each object 
 
 The formats are written for an AI to produce. For an AI review, paste the formatting instructions into the conversation along with your prose. When the feedback comes from a human — margin notes on a printed page, a marked-up document, an email — hand their notes to an AI together with these same instructions, and it shapes them into Editorialist-ready output with your human reviewer credited as the contributor. A human never works from this format directly.
 
-> **Tip:** you never need to write this format by hand. The review launcher's **Copy formatting instructions** button puts the full specification — including your book's real scene IDs — on the clipboard, ready to paste into an AI conversation.
+> **Tip:** you never need to write this format by hand. The review launcher's **Copy formatting instructions** button puts the full specification — including your book's real scene IDs, or the names of notes that have none — on the clipboard, ready to paste into an AI conversation.
 
 ---
 
@@ -73,8 +73,8 @@ The lines before the first `=== SECTION ===` marker identify the batch and the c
 
 | Section | Fields | What it does |
 |---|---|---|
-| `=== MEMO ===` | freeform, optional `Strengths:` / `Issues:`, optional `SceneId:` | Commentary that doesn't belong inline as a line edit. A MEMO **with** a `SceneId` attaches to that scene, whether or not the scene received edits; a MEMO **without** one is duplicated to every scene in the batch. Use as many as needed. |
-| `=== QUERY ===` | `Id:`, optional `SceneId:`, `Question:`, `Answer:`, optional `Recommendation:` | Answers an author query — a `%%query: …%%` marker the author left inline. See [Author queries](#author-queries) below. |
+| `=== MEMO ===` | freeform, optional `Strengths:` / `Issues:`, optional `SceneId:` or `Note:` | Commentary that doesn't belong inline as a line edit. A MEMO **with** a `SceneId` or `Note` attaches to that scene, whether or not the scene received edits; a MEMO **without** either is duplicated to every scene in the batch. Use as many as needed. |
+| `=== QUERY ===` | `Id:`, optional `SceneId:` or `Note:`, `Question:`, `Answer:`, optional `Recommendation:` | Answers an author query — a `%%query: …%%` marker the author left inline. See [Author queries](#author-queries) below. |
 | `=== EDIT ===` | `SceneId:`, `Original:`, `Revised:`, `Why:` | Replace `Original` text with a specific suggested change. |
 | `=== MOVE ===` | `SceneId:`, `Target:`, `Before:` (or `After:`), `Why:` | Relocate the target passage relative to a destination anchor. |
 | `=== CUT ===` | `SceneId:`, `Target:`, `Why:` | Remove the target passage. Accepted cuts can be [backed up to a cut file](Settings-Reference#configuration-tab) first. |
@@ -101,7 +101,7 @@ When you review that suggestion, the referenced paragraphs appear in the **Acros
 
 ### Memo-only batches
 
-A batch does not need any line edits. An editorial letter, a developmental read, or an agent's notes often arrive as commentary alone, and the natural conversion is one `MEMO` per scene discussed plus unscoped `MEMO`s for the manuscript as a whole. Each scoped memo is appended to its own scene as a review block; unscoped memos go to every scene in the batch. When a batch has no edits and no `SceneId`s at all, the memos attach to the scene you have open. A memo whose `SceneId` matches nothing is not imported. The launcher says so before you import — a warning under the paste box, and a line in the destination preview naming the memo — rather than dropping it quietly. A clipboard import that would leave a memo behind opens the destination preview instead of importing straight away; **Import placed entries** there brings in everything that has a home.
+A batch does not need any line edits. An editorial letter, a developmental read, or an agent's notes often arrive as commentary alone, and the natural conversion is one `MEMO` per scene discussed plus unscoped `MEMO`s for the manuscript as a whole. Each scoped memo is appended to its own scene as a review block; unscoped memos go to every scene in the batch. When a batch has no edits and no `SceneId`s or `Note`s at all, the memos attach to the scene you have open. A memo whose `SceneId` or `Note` matches nothing is not imported. The launcher says so before you import — a warning under the paste box, and a line in the destination preview naming the memo — rather than dropping it quietly. A clipboard import that would leave a memo behind opens the destination preview instead of importing straight away; **Import placed entries** there brings in everything that has a home.
 
 ### Author queries
 
@@ -126,7 +126,7 @@ The CONDENSE target uses a two-anchor format:
 Target: "<verbatim opening fragment>" → "<verbatim closing fragment>"
 ```
 
-Both fragments should be copied from the manuscript (≤12 words each is plenty — they're anchors, not the whole passage). Editorialist tries exact matching first, then a quote/dash/whitespace-tolerant match. A paraphrased description still routes the suggestion to "Passage not located" and you can't act on it.
+Both fragments should be copied from the manuscript (≤12 words each is plenty — they're anchors, not the whole passage). Editorialist tries exact matching first, then a match that tolerates differences in quotes, dashes, spacing, and italics or bold. A paraphrased description still routes the suggestion to "Passage not located" and you can't act on it.
 
 ### CONDENSE and EXPAND: direct vs. advisory
 
@@ -142,12 +142,15 @@ Advisory is the honest answer when a beat needs your voice rather than the revie
 Every operation entry targets one scene via `SceneId:`. Items in the same block may target different scenes — the importer routes each entry to its own scene.
 
 - IDs must be **real values** from the manuscript or the scene-ID list the template includes. Unmatched IDs are surfaced in the destination preview; a wrong ID that happens to name a real scene can misroute feedback, so never guess.
-- If a reviewer can't identify the scene for a passage, the right move is to **omit the SceneId entirely** — Editorialist routes those entries to the scene you're currently viewing and flags them for manual verification, which is recoverable. A confidently wrong ID is not.
+- A note without an ID — every note of a book kept outside Radial Timeline, for example — is named with `Note:` instead, exactly as the formatting instructions list it: `Note: Chapter 9`. `Note:` works on every operation, `MEMO` and `QUERY`, so a comment from an editorial letter about one chapter lands on that chapter alone.
+- If a reviewer can't identify the scene for a passage, the right move is to **omit the SceneId and Note entirely**. Editorialist then looks for the quoted text across the book and places the entry in the one scene that contains it; otherwise it routes the entry to the scene you're currently viewing and flags it for manual verification, which is recoverable. A confidently wrong ID is not.
 - If a Radial Timeline manuscript export was the reviewer's input, scene IDs appear inline in that export and match the template's list. See [Radial Timeline Integration](Radial-Timeline-Integration).
 
 ### Matching against the manuscript
 
-`Original:` and `Target:` text is matched **conservatively** against the live note: exact text first, then a quote/dash/whitespace-tolerant fallback. Editorialist also checks whether the suggested replacement already appears to be applied. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you know what you're acting on.
+`Original:` and `Target:` text is matched **conservatively** against the live note: exact text first, then a fallback that tolerates differences in quotes, dashes, spacing, and italics or bold — so a passage quoted from a Word file, where `_me_` in your note arrives as plain *me*, is still found. Editorialist also checks whether the suggested replacement already appears to be applied. Each suggestion gets a match type — exact, multiple matches, not found, or already applied — surfaced in the review UI so you know what you're acting on.
+
+When the passage in your note has italics or bold and the reviewer's text has none, applying keeps your formatting in the wording the suggestion leaves unchanged, and the card says so. If the suggestion rewrites the formatted words themselves, or would cut or move only part of a formatted phrase, the card shows the passage but does not apply it: make that change by hand, then mark it rewritten. A reviewer who writes their own italics or bold in the new text gets exactly that.
 
 ---
 
@@ -177,6 +180,7 @@ created: 2026-06-10
 - [ ] Single-scene directive [scope:: 22]
 - [ ] Scene-range directive [scope:: 13–22]
 - [ ] Manuscript-wide design directive [scope:: manuscript]
+- [ ] Guidance the reviewer tied to no place in the book [scope:: general]
 - [ ] Subplot-level work [scope:: subplot:Shail IT subplot]
 ```
 
@@ -192,7 +196,7 @@ Paste the reply into the review launcher: when it contains an editorialism file,
 - `source:` — optional wiki link to an existing vault note holding the letter or document. The importer does not save that original document for you.
 
 **Inline metadata per item:**
-- `[scope:: <value>]` (recommended): `manuscript` (whole book), a scene number (`22`), a range (`13–22`, en-dash or hyphen), or `subplot:<name>`.
+- `[scope:: <value>]` (recommended): `manuscript` (work that touches every scene), `general` (guidance the reviewer tied to no place in the book), a scene number (`22`), a range (`13–22`, en-dash or hyphen), or `subplot:<name>`. A scene's number is the number at the start of its note name (`22 The Ball`), or after `Chapter` in a book of chapter notes (`Chapter 22`). Anchors use the same number. The formatting instructions tell an AI to use `general` when the reviewer names no place, rather than turn a hint such as "earlier" into a range, and to keep `manuscript` for work across the whole book.
 - `[tags:: tag1, tag2]` (optional).
 - `[words:: <n>]` or `[scenes:: <n>]` for new prose, or `[effort:: light|medium|heavy]` for relative non-drafting effort (optional). These inform suggested effort, not fixed calendar commitments.
 - `[decision:: <answer>]` — the author's settled answer to a directive that asks for a choice, written by **Decide** in the [Editorialisms Panel](Editorialisms-Panel#decisions). A reviewer never writes one; when revising or re-exporting an agenda that already carries one, keep it verbatim and treat the answer as settled.

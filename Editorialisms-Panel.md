@@ -54,7 +54,7 @@ Each item is a task line with one of five statuses. In the file, the status is t
 
 Clicking an item's status circle opens a menu naming every status — **Open**, **In progress**, **Done**, **Deferred**, **Question** — with the current one checked, so you always see what a click will set. The same menu offers **Ask a question…** and **Draft fixes with AI…**, both described below.
 
-Because Editorialisms are plain markdown task lists, they stay fully readable and editable outside the panel — edit the file directly and the panel reflects it. The `[scope:: …]` metadata records which scene, range (`13–22`), subplot (`subplot:<name>`), or `manuscript` each directive applies to.
+Because Editorialisms are plain markdown task lists, they stay fully readable and editable outside the panel — edit the file directly and the panel reflects it. The `[scope:: …]` metadata records which scene, range (`13–22`), subplot (`subplot:<name>`), or `manuscript` each directive applies to, or `general` when the reviewer gave the guidance without saying where.
 
 ### Current-scene highlights
 
@@ -65,9 +65,11 @@ Highlighting applies only to scene notes of the active book. Cut archives are al
 
 Rows light up when their `[scope:: …]` matches the current scene:
 
-- A scene scope matches that scene number.
+- A scene scope matches that scene number: the number at the start of the note's name, or after `Chapter` in a book of chapter notes.
 - A range scope matches when the current scene falls inside the range.
 - A subplot scope matches when the subplot name overlaps the scene's character, subplot, or action / description frontmatter. For example, an item scoped to `[scope:: subplot:Cesena thread]` lights up while you are in a scene whose metadata mentions `Cesena`.
+
+`manuscript` and `general` items never light up: the first covers every scene, the second names none. A **General guidance** chip, with an empty dashed bar, marks advice your reviewer tied to no place in the book. When you decide where it belongs, edit its scope in the file.
 
 ### Anchors — jumping to the passages a directive is about
 
@@ -123,7 +125,7 @@ Decisions and questions are plain inline fields, so you can edit them by hand li
 
 Much of what directives ask for is bookkeeping — an age, a date, a count that must agree everywhere — which is exactly what line edits are for. Two actions copy a prompt asking an AI to draft those edits:
 
-- **Draft fixes with AI…** — in a directive's status menu, here or in the Review panel's **Editorialisms** card. The prompt covers that one directive: its text, your recorded decision marked as settled, and the verbatim paragraph around each open passage with its SceneId, so the AI can quote the manuscript exactly. It asks for one review block that implements the directive. If the directive needs a decision you have not recorded, the AI is asked to choose, say which, and apply that choice consistently.
+- **Draft fixes with AI…** — in a directive's status menu, here or in the Review panel's **Editorialisms** card. The prompt covers that one directive: its text, your recorded decision marked as settled, and the verbatim paragraph around each open passage with its SceneId (or note name, for a note without an ID), so the AI can quote the manuscript exactly. It asks for one review block that implements the directive. If the directive needs a decision you have not recorded, the AI is asked to choose, say which, and apply that choice consistently.
 - **Hand off to AI** — a card near the top of each agenda. **Copy prompt** sends every unfinished directive you have said something about in one go: decisions to carry out as line edits, and questions to answer in memos on the relevant scene, with edits where the answer calls for them. Directives you have not touched stay with you, and the button is disabled until at least one directive has a decision or a question.
 
 Paste the prompt into your AI, then bring the reply back through the [review launcher](Importing-Reviews#importing-a-review-batch). It arrives as an ordinary review batch, and you sweep its suggestions like any other. The agenda file itself is not rewritten.
