@@ -216,12 +216,12 @@ Paste the reply into the review launcher: when it contains an editorialism file,
 
 ## Importing a Review Batch
 
-<p align="center"><img src="images/panel-import.png" alt="The review launcher in two numbered steps: Send your scenes out, with Copy instructions for AI, and Bring the notes back, with Paste AI reply and Word file with tracked changes" width="560"></p>
+<p align="center"><img src="images/panel-import.png" alt="The review launcher: Your editor's Word file with Choose Word file first, then Or work with an AI with two numbered steps, Send your scenes out and Bring the notes back" width="560"></p>
 
 Run **Open review launcher** (command palette). The launcher modal:
 
 1. **Checks your clipboard** — a recognized batch imports directly when placement is clear; entries needing attention open a preview.
-2. **Paste AI reply** — if the clipboard is empty or holds something else, choose **Paste AI reply** under **2 Bring the notes back** and paste; validation runs as you paste, with specific error messages. **Back** sets the paste aside.
+2. **Paste AI reply** — if the clipboard is empty or holds something else, choose **Paste AI reply** under **2 Bring the notes back** (in **Or work with an AI**) and paste; validation runs as you paste, with specific error messages. **Back** sets the paste aside.
 3. **Destination preview** — inspect placement warnings and unplaced entries. **Review mis-targeted entries** opens the correction step when needed. Otherwise use **Import placed entries** when some entries are omitted, or **Import and start review** when everything is placed. The action is disabled when nothing resolves.
 4. **Copy instructions for AI** — step 1 copies the full format guidance, both templates, and your book's actual scene-ID list to the clipboard.
 
@@ -233,22 +233,46 @@ Replies to the Editorialisms panel's **Draft fixes with AI…** and **Hand off t
 
 A copy editor or line editor who works in Word sends back a .docx with tracked changes and comments. Editorialist reads that file directly, so no AI sits between your editor's changes and your manuscript.
 
-1. Open the review launcher and choose **Word file with tracked changes** under **2 Bring the notes back**, then pick the .docx.
+1. Open the review launcher. Its first card is **Your editor's Word file**: choose **Choose Word file…** and pick the .docx.
 2. The launcher says how many edits, cuts and comments it found, and whose they are. If more than one person tracked changes (your own replies in an earlier round, for example), choose whose changes to bring in under **Changes by**. Set **Their role**; it starts as **Copy editor**.
 3. Choose **Import and start review**, or **Preview destinations** to check where each change lands first.
 
-Each tracked change becomes a suggestion covering the sentence it sits in, as the sentence read before the edit and as your editor left it. Changes in the same sentence come in as one suggestion. A deleted paragraph becomes a cut, and a paragraph your editor added joins the end of the paragraph above it. A comment on a changed sentence becomes that suggestion's reason; any other comment becomes a memo on its scene. Your editor is credited as the contributor, and the import joins their editorial delivery like any other.
+Each tracked change becomes a suggestion covering the sentence it sits in, as the sentence read before the edit and as your editor left it. Changes in the same sentence come in as one suggestion. A deleted paragraph becomes a cut, and a paragraph your editor added joins the end of the paragraph above it. A comment on a changed sentence becomes that suggestion's reason; any other comment becomes a memo on its scene. A comment above the first scene heading, such as your editor's overall notes on a title page, becomes a note on the whole pass: it shows with every scene, and the response lists it once under **General comments**. Your editor is credited as the contributor, and the import joins their editorial delivery like any other.
 
 When you apply a suggestion, only the words your editor changed are written. Your own quotation marks, dashes, italics and bold stay as they are in the rest of the sentence, even though Word shows them differently.
+
+Italics and bold your editor added or took off come in too. A word they put in italics arrives as `*word*` in the suggestion, and applying it writes the italics into your scene. So do italic or bold words they typed in a new passage.
 
 **Send a file that keeps scene IDs.** Export the manuscript with Radial Timeline's **Editor round** option, which puts each scene's ID in its heading. Editorialist then knows which scene every change belongs to. Without scene IDs, each change is placed by finding its sentence in your book, and a comment that is not on a changed sentence cannot be placed at all.
 
 The launcher lists anything it leaves out:
 
-- **Formatting changes**, such as a word put in italics. Make these by hand.
+- **Formatting changes other than italics and bold**, such as a font or size. Make these by hand.
 - **Changes to headings.**
 - **Paragraphs split or joined.** The wording comes in; the paragraph break does not.
 - **Comments** that cannot be tied to a scene.
+
+## Responding to your editor
+
+At the end of a copy edit, your editor expects an answer: a reply to their comments and queries, and a note on any change you kept as written (a *stet*). Editorialist writes that response for you as a Word file.
+
+- **Reply to a comment.** Under each comment from your editor in the review panel, choose **Reply**.
+- **Say why you kept a change.** When you reject one of your editor's changes, or mark it as rewritten, choose **Say why you kept it** on its card. A reason is optional.
+- **Save the file.** When a person's pass is finished, the completion card leads with **Write your response to** *(your editor)*. You can also run **Write your response to the editor** from the command palette at any point.
+
+The response window lists every comment and every change you kept or rewrote, scene by scene, each with a box for your reply. A comment that came in on several scenes is listed once, under **General comments**. Replies are saved as you type, so you can close the window and come back. **Save Word file** writes the response to the **Editorialist/Responses** folder in your vault. Then **Open file** opens it in Word so you can read it over, and **Show in Finder** (**Show in File Explorer** on Windows) opens the folder with the file selected, ready to attach to an email. On a phone or tablet those two buttons aren't there; send the file from your computer instead. The response opens with a tally: how many changes you accepted, kept, rewrote or haven't decided yet, and how many comments you replied to. Each kept change shows your editor's wording with their deleted words struck through and added words underlined, then your reason.
+
+### Replying inside your editor's Word file
+
+When your editor's changes came in from their Word file, Editorialist keeps a copy of that file in the **Editorialist/Word files** folder, and the response window offers **Save in their Word file**. That writes your answers into a copy of your editor's own document, in **Editorialist/Responses**, the way you would answer them in Word:
+
+- Your reply to a comment appears under that comment, as a reply in the same thread.
+- A change you kept as written gets a comment saying **Stet**, with your reason. One you rewrote says **Rewritten another way**. If your editor had explained the change in a comment, this appears as your reply to it.
+- Your editor's tracked changes are left exactly as they were. Most publishers ask authors not to accept or reject a copy editor's changes themselves; a comment saying *stet* is how you mark one you don't want.
+
+The first time, add your name in the box above the buttons. It is the name shown on your comments in Word. **Save as a letter** still makes the separate response described above, if your editor prefers that.
+
+Write the response before you clean the review blocks out of your scenes. It is built from those blocks, so once they are cleaned it can no longer be made. Passes from an AI get no response.
 
 ## After import: deliveries and planning
 
