@@ -256,7 +256,7 @@ The launcher lists anything it leaves out:
 
 At the end of a copy edit, your editor expects an answer: a reply to their comments and queries, and a note on any change you kept as written (a *stet*). Editorialist writes that response for you as a Word file.
 
-- **Reply to a comment.** Under each comment from your editor in the review panel, choose **Reply**.
+- **Reply to a comment.** Under each comment from your editor in [Line edits](Line-Edits), choose **Reply**.
 - **Say why you kept a change.** When you reject one of your editor's changes, or mark it as rewritten, choose **Say why you kept it** on its card. A reason is optional.
 - **Save the file.** When a person's pass is finished, the completion card leads with **Write your response to** *(your editor)*. You can also run **Write your response to the editor** from the command palette at any point.
 
@@ -264,13 +264,15 @@ The response window lists every comment and every change you kept or rewrote, sc
 
 ### Replying inside your editor's Word file
 
-When your editor's changes came in from their Word file, Editorialist keeps a copy of that file in the **Editorialist/Word files** folder, and the response window offers **Save in their Word file**. That writes your answers into a copy of your editor's own document, in **Editorialist/Responses**, the way you would answer them in Word:
+When your editor's changes came in from their Word file, Editorialist keeps a copy of that file in the **Editorialist/Word files** folder, and the response window offers **Save in their file**. That writes your answers into a copy of your editor's own document, in **Editorialist/Responses**, the way you would answer them in Word:
 
 - Your reply to a comment appears under that comment, as a reply in the same thread.
 - A change you kept as written gets a comment saying **Stet**, with your reason. One you rewrote says **Rewritten another way**. If your editor had explained the change in a comment, this appears as your reply to it.
 - Your editor's tracked changes are left exactly as they were. Most publishers ask authors not to accept or reject a copy editor's changes themselves; a comment saying *stet* is how you mark one you don't want.
 
-The first time, add your name in the box above the buttons. It is the name shown on your comments in Word. **Save as a letter** still makes the separate response described above, if your editor prefers that.
+<p align="center"><img src="images/response-window.png" alt="Response to Morgan Lee window with a reply to a comment, a reason for a change kept as written, the author's name, and Save in their file" width="560"></p>
+
+The first time, add your name under **Name on your comments**, above the buttons. Word shows it on each of your comments. **Save as a letter** still makes the separate response described above, if your editor prefers that.
 
 Write the response before you clean the review blocks out of your scenes. It is built from those blocks, so once they are cleaned it can no longer be made. Passes from an AI get no response.
 
