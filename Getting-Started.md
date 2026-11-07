@@ -9,7 +9,7 @@ Install from the Obsidian Community Plugins directory:
 
 (To install a specific version manually, grab `manifest.json`, `main.js`, and `styles.css` from the [latest release](https://github.com/EricRhysTaylor/Editorialist/releases) and place them in `<your-vault>/.obsidian/plugins/editorialist/`.)
 
-Choose a manuscript target from the line beneath the panel header: a folder, the current note, the entire vault, or **Follow Radial Timeline**. Folder targets can exclude supporting notes and include or skip subfolders. If you also use [Radial Timeline](Radial-Timeline-Integration), following its active book is optional. The regular review-batch workflow works without it; the active-book pending-edits review depends on Radial Timeline.
+Choose a manuscript target from the line beneath the panel header: a folder, the current note, the entire vault, or **Follow Radial Timeline**. Folder targets can exclude supporting notes and include or skip subfolders. If you also use [Radial Timeline](Radial-Timeline-Integration), following its active book is optional. **Follow Radial Timeline** lists your books and shows which ones have an editor engagement; choosing another book switches Radial Timeline to it too. The regular review-batch workflow works without it; the active-book pending-edits review depends on Radial Timeline.
 
 <p align="center"><img src="images/manuscript-target.png" alt="Manuscript target dialog with A folder selected: the Book folder, Include subfolders on, Book/Research excluded, and a preview of 6 eligible notes" width="520"></p>
 
@@ -29,6 +29,7 @@ Editorialist registers these commands in the command palette:
 | **Open pending edits panel** | Opens the [Pending Edits](Pending-Edits) panel in the sidebar |
 | **Review pending edits in active book** | Starts the pending-edits review flow across the active Radial Timeline book |
 | **End current round** | Removes remaining feedback from selected batches while preserving manuscript changes and recorded decisions |
+| **Write your response to the editor** | Opens the response window for a person's pass: replies to comments and reasons for kept changes, saved as a Word letter or into the editor's own Word file |
 | **Anchor selection to editorialism directive** | Links selected prose to a checklist item |
 | **Go to next unprocessed anchor** | Opens the next unfinished passage anchor |
 | **Mark anchor processed and go to next** | Records the current anchor and advances |
